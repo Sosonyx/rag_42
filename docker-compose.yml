@@ -1,0 +1,22 @@
+services:
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.0
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    depends_on:
+      - qdrant
+    restart: on-failure
+    volumes:
+      - ./docs:/app/docs   # monte le dossier PDF local dans le conteneur
+
+volumes:
+  qdrant_data:
